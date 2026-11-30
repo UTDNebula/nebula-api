@@ -35,7 +35,7 @@ func (r *queryResolver) Professors(ctx context.Context, filter *model.ProfessorF
 	if err != nil {
 		return nil, err
 	}
-	defer cursor.Close(timeoutCtx)
+	defer func() { _ = cursor.Close(timeoutCtx) }()
 
 	if err = cursor.All(timeoutCtx, &professors); err != nil {
 		return nil, err

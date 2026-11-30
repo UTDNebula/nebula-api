@@ -13,7 +13,7 @@ import (
 // Marshaller for ObjectID scalar type
 func MarshalObjectID(id bson.ObjectID) graphql.Marshaler {
 	return graphql.WriterFunc(func(w io.Writer) {
-		io.WriteString(w, fmt.Sprintf("%q", id.Hex()))
+		_, _ = io.WriteString(w, fmt.Sprintf("%q", id.Hex()))
 	})
 }
 

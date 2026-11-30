@@ -38,7 +38,7 @@ func (r *queryResolver) Courses(ctx context.Context, filter *model.CourseFilter,
 	if err != nil {
 		return nil, err
 	}
-	defer cursor.Close(timeoutCtx)
+	defer func() { _ = cursor.Close(timeoutCtx) }()
 
 	// Unmarshal into courses
 	if err = cursor.All(timeoutCtx, &courses); err != nil {

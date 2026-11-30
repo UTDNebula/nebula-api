@@ -19,7 +19,7 @@ func (p *professorReader) getProfessors(ctx context.Context, professorIDs []bson
 	if err != nil {
 		return nil, []error{err}
 	}
-	defer cursor.Close(ctx)
+	defer func() { _ = cursor.Close(ctx) }()
 
 	var professors []*model.Professor
 	if err := cursor.All(ctx, &professors); err != nil {

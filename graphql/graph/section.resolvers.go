@@ -39,7 +39,7 @@ func (r *queryResolver) Sections(ctx context.Context, filter *model.SectionFilte
 	if err != nil {
 		return nil, err
 	}
-	defer cursor.Close(timeoutCtx)
+	defer func() { _ = cursor.Close(timeoutCtx) }()
 
 	// Decode
 	if err := cursor.All(timeoutCtx, &sections); err != nil {

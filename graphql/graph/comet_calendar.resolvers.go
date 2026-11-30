@@ -35,7 +35,7 @@ func (r *queryResolver) CometCalendars(ctx context.Context, filter *model.CometC
 	if err != nil {
 		return nil, err
 	}
-	defer cursor.Close(timeoutCtx)
+	defer func() { _ = cursor.Close(timeoutCtx) }()
 
 	var calendars []*model.CometCalendar
 	if err = cursor.All(timeoutCtx, &calendars); err != nil {

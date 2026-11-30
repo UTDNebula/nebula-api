@@ -20,7 +20,7 @@ func (s *sectionReader) getSections(ctx context.Context, sectionIDs []bson.Objec
 	if err != nil {
 		return nil, []error{err}
 	}
-	defer cursor.Close(ctx)
+	defer func() { _ = cursor.Close(ctx) }()
 
 	// Decode
 	var sections []*model.Section
