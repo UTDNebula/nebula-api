@@ -22,7 +22,7 @@ format:
 	go mod tidy
 	gofmt -w .
 	goimports -w .
-	golangci-lint run ./...
+	golangci-lint run ./... --max-issues-per-linter 0 --max-same-issues 0
 
 check:
 	go mod tidy

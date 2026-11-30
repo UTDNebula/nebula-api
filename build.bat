@@ -91,7 +91,7 @@ gofmt -w .
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
 goimports -w .
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
-golangci-lint run ./...
+golangci-lint run ./... --max-issues-per-linter 0 --max-same-issues 0
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
 echo Checks done!
 echo.
