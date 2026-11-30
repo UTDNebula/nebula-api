@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/UTDNebula/nebula-api/shared/configs"
 	"github.com/UTDNebula/nebula-api/rest/schema"
+	"github.com/UTDNebula/nebula-api/shared/configs"
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )

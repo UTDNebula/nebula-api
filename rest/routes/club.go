@@ -3,8 +3,8 @@ package routes
 import (
 	"log"
 
-	"github.com/UTDNebula/nebula-api/shared/configs"
 	"github.com/UTDNebula/nebula-api/rest/controllers"
+	"github.com/UTDNebula/nebula-api/shared/configs"
 	"github.com/gin-gonic/gin"
 )
 
