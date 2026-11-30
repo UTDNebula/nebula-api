@@ -58,6 +58,15 @@ func GetEnvMongoURI() string {
 	return uri
 }
 
+func GetClubsDBUri() string {
+	uri, exist := os.LookupEnv("CLUBS_DB_URI")
+	if !exist {
+		log.Println("Error loading 'CLUBS_DB_URI' from the .env file")
+	}
+
+	return uri
+}
+
 func GetEnvLogin() (netID string, password string) {
 	netID, exists := os.LookupEnv("LOGIN_NETID")
 	if !exists {
@@ -88,15 +97,6 @@ func GetEnvLimit() int64 {
 	}
 
 	return limit
-}
-
-func GetClubsDBUri() string {
-	uri, exists := os.LookupEnv("CLUBS_DB_URI")
-	if !exists {
-		log.Panic("Error loading 'CLUBS_DB_URI' from the .env file")
-	}
-
-	return uri
 }
 
 func GetEnvMaxUploadSize() int64 {
