@@ -164,7 +164,6 @@ func gradesAggregation(flag string, c *gin.Context) {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 10*time.Second)
 	defer cancel()
 
-	//	@TODO:	Recommend forcing using first_name and last_name to ensure single professors per query.
 	// All professors sharing the name will be aggregated together in the current implementation
 	prefix := c.Query("prefix")
 	number := c.Query("number")
