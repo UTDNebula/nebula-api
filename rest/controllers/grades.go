@@ -183,7 +183,25 @@ func gradesAggregation(flag string, c *gin.Context) {
 		}
 	}
 
-	professor := (q.FirstName != "" && q.LastName != "")
+	professor := (first_name != "" && last_name != "")
+
+	// Reject partial course+professor queries.
+	// A combined query must specify prefix, number, first_name, and last_name.
+	if flag != "course_endpoint" && flag != "section_endpoint" && flag != "professor_endpoint" {
+		courseQuery := prefix != "" || number != ""
+		professorQuery := first_name != "" || last_name != ""
+
+		if courseQuery && professorQuery &&
+			(prefix == "" || number == "" || first_name == "" || last_name == "") {
+			respond(
+				c,
+				http.StatusBadRequest,
+				"error",
+				"Combined course and professor queries require prefix, number, first_name, and last_name.",
+			)
+			return
+		}
+	}
 
 	// Find internal_course_number associated with subject_prefix and course_number, which will be used later on
 	sampleCourseFind = bson.D{
