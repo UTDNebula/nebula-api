@@ -15,6 +15,79 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/academicCalendars/current": {
+            "get": {
+                "description": "Returns one academic calendar whose timeline is current.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Academic Calendars"
+                ],
+                "operationId": "academicCalendarsCurrent",
+                "responses": {
+                    "200": {
+                        "description": "The current academic calendar",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-schema_AcademicCalendar"
+                        }
+                    },
+                    "404": {
+                        "description": "No current academic calendar",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    },
+                    "500": {
+                        "description": "An internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    }
+                }
+            }
+        },
+        "/academicCalendars/{id}": {
+            "get": {
+                "description": "Returns the academic calendar for the given term ID.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Academic Calendars"
+                ],
+                "operationId": "academicCalendarsById",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Academic term ID, for example 26F",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "An academic calendar",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-schema_AcademicCalendar"
+                        }
+                    },
+                    "404": {
+                        "description": "No matching academic calendar",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    },
+                    "500": {
+                        "description": "An internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    }
+                }
+            }
+        },
         "/astra/{date}": {
             "get": {
                 "description": "\"Returns AstraEvent based on the input date\"",
@@ -1070,6 +1143,82 @@ const docTemplate = `{
                 }
             }
         },
+        "/degrees": {
+            "get": {
+                "description": "\"Returns paginated academic programs matching the query's string-typed key-value pairs. An areas_of_interest query matches any area in the program's areas_of_interest array.\"",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Degrees"
+                ],
+                "operationId": "degrees",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "description": "The starting position of the current page of degrees (e.g. For starting at the 17th degree, offset=16).",
+                        "name": "offset",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The name of the academic program",
+                        "name": "name",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The school offering the academic program",
+                        "name": "school",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The level of one degree option, such as BS or MS",
+                        "name": "degree_options.level",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The public URL of one degree option",
+                        "name": "degree_options.public_url",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The Classification of Instructional Programs code of one degree option",
+                        "name": "degree_options.cip_code",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "One area of interest for the academic program",
+                        "name": "areas_of_interest",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A list of academic programs",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-array_schema_AcademicProgram"
+                        }
+                    },
+                    "400": {
+                        "description": "A string describing the error",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    },
+                    "500": {
+                        "description": "A string describing the error",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    }
+                }
+            }
+        },
         "/discountPrograms": {
             "get": {
                 "description": "\"Returns list of discounts filtered using field-specific keyword searches or full-text search.\"",
@@ -1117,112 +1266,6 @@ const docTemplate = `{
                         "description": "A list of discounts",
                         "schema": {
                             "$ref": "#/definitions/schema.APIResponse-array_schema_DiscountProgram"
-                        }
-                    },
-                    "400": {
-                        "description": "A string describing the error",
-                        "schema": {
-                            "$ref": "#/definitions/schema.APIResponse-string"
-                        }
-                    },
-                    "500": {
-                        "description": "A string describing the error",
-                        "schema": {
-                            "$ref": "#/definitions/schema.APIResponse-string"
-                        }
-                    }
-                }
-            }
-        },
-        "/email/queue": {
-            "post": {
-                "description": "\"Queue an email to be sent via SMTP. Multi-recipient emails will be queued as separate emails to avoid bypassing queueing system. This route is restricted to only Nebula Labs internal Projects.\"",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Internal"
-                ],
-                "operationId": "QueueEmail",
-                "parameters": [
-                    {
-                        "description": "Email Request Body",
-                        "name": "request",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/schema.EmailRequest"
-                        }
-                    },
-                    {
-                        "type": "string",
-                        "description": "The internal email queue key",
-                        "name": "x-email-queue-key",
-                        "in": "header",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "The list of queued task names",
-                        "schema": {
-                            "$ref": "#/definitions/schema.APIResponse-array_string"
-                        }
-                    },
-                    "400": {
-                        "description": "A string describing the error",
-                        "schema": {
-                            "$ref": "#/definitions/schema.APIResponse-string"
-                        }
-                    },
-                    "500": {
-                        "description": "A string describing the error",
-                        "schema": {
-                            "$ref": "#/definitions/schema.APIResponse-string"
-                        }
-                    }
-                }
-            }
-        },
-        "/email/send": {
-            "post": {
-                "description": "\"Send an email via SMTP. This route is restricted to only Nebula Labs internal Projects.\"",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Internal"
-                ],
-                "operationId": "sendEmail",
-                "parameters": [
-                    {
-                        "description": "Email Request Body",
-                        "name": "request",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/schema.EmailRequest"
-                        }
-                    },
-                    {
-                        "type": "string",
-                        "description": "The internal email send key",
-                        "name": "x-email-send-key",
-                        "in": "header",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Email Request Body",
-                        "schema": {
-                            "$ref": "#/definitions/schema.APIResponse-schema_EmailRequest"
                         }
                     },
                     "400": {
@@ -3078,6 +3121,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/schema.APIResponse-string"
                         }
                     },
+                    "404": {
+                        "description": "A string describing the error",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    },
                     "500": {
                         "description": "A string describing the error",
                         "schema": {
@@ -3158,6 +3207,32 @@ const docTemplate = `{
                         "description": "A string describing the error",
                         "schema": {
                             "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    },
+                    "500": {
+                        "description": "A string describing the error",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-string"
+                        }
+                    }
+                }
+            }
+        },
+        "/semesters": {
+            "get": {
+                "description": "\"Returns a list of all available terms in CourseBook, sorted by recency\"",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Other"
+                ],
+                "operationId": "semesters",
+                "responses": {
+                    "200": {
+                        "description": "A string list of all available terms, lowercased",
+                        "schema": {
+                            "$ref": "#/definitions/schema.APIResponse-array_string"
                         }
                     },
                     "500": {
@@ -3489,6 +3564,23 @@ const docTemplate = `{
                 }
             }
         },
+        "schema.APIResponse-array_schema_AcademicProgram": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/schema.AcademicProgram"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "integer"
+                }
+            }
+        },
         "schema.APIResponse-array_schema_Autocomplete": {
             "type": "object",
             "properties": {
@@ -3673,6 +3765,20 @@ const docTemplate = `{
                 }
             }
         },
+        "schema.APIResponse-schema_AcademicCalendar": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/schema.AcademicCalendar"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "integer"
+                }
+            }
+        },
         "schema.APIResponse-schema_BucketInfo": {
             "type": "object",
             "properties": {
@@ -3720,20 +3826,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/schema.Course"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "integer"
-                }
-            }
-        },
-        "schema.APIResponse-schema_EmailRequest": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/schema.EmailRequest"
                 },
                 "message": {
                     "type": "string"
@@ -3936,6 +4028,146 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "integer"
+                }
+            }
+        },
+        "schema.AcademicCalendar": {
+            "type": "object",
+            "properties": {
+                "_id": {
+                    "type": "string"
+                },
+                "enrollment_opens": {
+                    "type": "string"
+                },
+                "last_from_waitlist": {
+                    "type": "string"
+                },
+                "last_readmission": {
+                    "type": "string"
+                },
+                "midterms_due": {
+                    "type": "string"
+                },
+                "no_classes": {
+                    "type": "array",
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "online_add_swap_ends": {
+                    "type": "string"
+                },
+                "schedule_planner_available": {
+                    "type": "string"
+                },
+                "sessions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/schema.AcademicCalendarSession"
+                    }
+                },
+                "timeline": {
+                    "type": "string"
+                },
+                "university_closings": {
+                    "type": "array",
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "schema.AcademicCalendarDropDeadlines": {
+            "type": "object",
+            "properties": {
+                "graduate_withdrawl_ends": {
+                    "type": "string"
+                },
+                "undergrad_approval_required": {
+                    "type": "string"
+                },
+                "without_w": {
+                    "type": "string"
+                }
+            }
+        },
+        "schema.AcademicCalendarSession": {
+            "type": "object",
+            "properties": {
+                "begin": {
+                    "type": "string"
+                },
+                "census_day": {
+                    "type": "string"
+                },
+                "drop_deadlines": {
+                    "$ref": "#/definitions/schema.AcademicCalendarDropDeadlines"
+                },
+                "end": {
+                    "type": "string"
+                },
+                "exams": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "final_grading_period": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "last_registration": {
+                    "type": "string"
+                },
+                "late_registration": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "reading_days": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "schema.AcademicProgram": {
+            "type": "object",
+            "properties": {
+                "areas_of_interest": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "degree_options": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/schema.Degree"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "school": {
+                    "type": "string"
                 }
             }
         },
@@ -4335,6 +4567,26 @@ const docTemplate = `{
                 }
             }
         },
+        "schema.Degree": {
+            "type": "object",
+            "properties": {
+                "cip_code": {
+                    "type": "string"
+                },
+                "joint_program": {
+                    "type": "boolean"
+                },
+                "level": {
+                    "type": "string"
+                },
+                "public_url": {
+                    "type": "string"
+                },
+                "stem_designated": {
+                    "type": "boolean"
+                }
+            }
+        },
         "schema.DiscountProgram": {
             "type": "object",
             "properties": {
@@ -4364,61 +4616,6 @@ const docTemplate = `{
                 },
                 "website": {
                     "type": "string"
-                }
-            }
-        },
-        "schema.EmailAttachment": {
-            "type": "object",
-            "required": [
-                "data",
-                "name"
-            ],
-            "properties": {
-                "data": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                },
-                "name": {
-                    "type": "string"
-                }
-            }
-        },
-        "schema.EmailRequest": {
-            "type": "object",
-            "required": [
-                "body",
-                "subject",
-                "to"
-            ],
-            "properties": {
-                "attachments": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/schema.EmailAttachment"
-                    }
-                },
-                "body": {
-                    "type": "string"
-                },
-                "embeds": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/schema.EmailAttachment"
-                    }
-                },
-                "from": {
-                    "type": "string"
-                },
-                "subject": {
-                    "type": "string"
-                },
-                "to": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
                 }
             }
         },

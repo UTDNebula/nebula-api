@@ -10,6 +10,17 @@ definitions:
       status:
         type: integer
     type: object
+  schema.APIResponse-array_schema_AcademicProgram:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/schema.AcademicProgram'
+        type: array
+      message:
+        type: string
+      status:
+        type: integer
+    type: object
   schema.APIResponse-array_schema_Autocomplete:
     properties:
       data:
@@ -129,6 +140,15 @@ definitions:
       status:
         type: integer
     type: object
+  schema.APIResponse-schema_AcademicCalendar:
+    properties:
+      data:
+        $ref: '#/definitions/schema.AcademicCalendar'
+      message:
+        type: string
+      status:
+        type: integer
+    type: object
   schema.APIResponse-schema_BucketInfo:
     properties:
       data:
@@ -160,15 +180,6 @@ definitions:
     properties:
       data:
         $ref: '#/definitions/schema.Course'
-      message:
-        type: string
-      status:
-        type: integer
-    type: object
-  schema.APIResponse-schema_EmailRequest:
-    properties:
-      data:
-        $ref: '#/definitions/schema.EmailRequest'
       message:
         type: string
       status:
@@ -299,6 +310,98 @@ definitions:
         type: string
       status:
         type: integer
+    type: object
+  schema.AcademicCalendar:
+    properties:
+      _id:
+        type: string
+      enrollment_opens:
+        type: string
+      last_from_waitlist:
+        type: string
+      last_readmission:
+        type: string
+      midterms_due:
+        type: string
+      no_classes:
+        items:
+          items:
+            type: string
+          type: array
+        type: array
+      online_add_swap_ends:
+        type: string
+      schedule_planner_available:
+        type: string
+      sessions:
+        items:
+          $ref: '#/definitions/schema.AcademicCalendarSession'
+        type: array
+      timeline:
+        type: string
+      university_closings:
+        items:
+          items:
+            type: string
+          type: array
+        type: array
+      url:
+        type: string
+    type: object
+  schema.AcademicCalendarDropDeadlines:
+    properties:
+      graduate_withdrawl_ends:
+        type: string
+      undergrad_approval_required:
+        type: string
+      without_w:
+        type: string
+    type: object
+  schema.AcademicCalendarSession:
+    properties:
+      begin:
+        type: string
+      census_day:
+        type: string
+      drop_deadlines:
+        $ref: '#/definitions/schema.AcademicCalendarDropDeadlines'
+      end:
+        type: string
+      exams:
+        items:
+          type: string
+        type: array
+      final_grading_period:
+        items:
+          type: string
+        type: array
+      last_registration:
+        type: string
+      late_registration:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      reading_days:
+        items:
+          type: string
+        type: array
+    type: object
+  schema.AcademicProgram:
+    properties:
+      areas_of_interest:
+        items:
+          type: string
+        type: array
+      degree_options:
+        items:
+          $ref: '#/definitions/schema.Degree'
+        type: array
+      name:
+        type: string
+      school:
+        type: string
     type: object
   schema.AcademicSession:
     properties:
@@ -559,6 +662,19 @@ definitions:
       title:
         type: string
     type: object
+  schema.Degree:
+    properties:
+      cip_code:
+        type: string
+      joint_program:
+        type: boolean
+      level:
+        type: string
+      public_url:
+        type: string
+      stem_designated:
+        type: boolean
+    type: object
   schema.DiscountProgram:
     properties:
       _id:
@@ -579,43 +695,6 @@ definitions:
         type: string
       website:
         type: string
-    type: object
-  schema.EmailAttachment:
-    properties:
-      data:
-        items:
-          type: integer
-        type: array
-      name:
-        type: string
-    required:
-    - data
-    - name
-    type: object
-  schema.EmailRequest:
-    properties:
-      attachments:
-        items:
-          $ref: '#/definitions/schema.EmailAttachment'
-        type: array
-      body:
-        type: string
-      embeds:
-        items:
-          $ref: '#/definitions/schema.EmailAttachment'
-        type: array
-      from:
-        type: string
-      subject:
-        type: string
-      to:
-        items:
-          type: string
-        type: array
-    required:
-    - body
-    - subject
-    - to
     type: object
   schema.Event:
     properties:
@@ -1161,6 +1240,54 @@ info:
   title: dev-nebula-api
   version: 1.1.0
 paths:
+  /academicCalendars/{id}:
+    get:
+      description: Returns the academic calendar for the given term ID.
+      operationId: academicCalendarsById
+      parameters:
+      - description: Academic term ID, for example 26F
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: An academic calendar
+          schema:
+            $ref: '#/definitions/schema.APIResponse-schema_AcademicCalendar'
+        "404":
+          description: No matching academic calendar
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+        "500":
+          description: An internal server error
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+      tags:
+      - Academic Calendars
+  /academicCalendars/current:
+    get:
+      description: Returns one academic calendar whose timeline is current.
+      operationId: academicCalendarsCurrent
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: The current academic calendar
+          schema:
+            $ref: '#/definitions/schema.APIResponse-schema_AcademicCalendar'
+        "404":
+          description: No current academic calendar
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+        "500":
+          description: An internal server error
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+      tags:
+      - Academic Calendars
   /astra/{date}:
     get:
       description: '"Returns AstraEvent based on the input date"'
@@ -1885,6 +2012,60 @@ paths:
             $ref: '#/definitions/schema.APIResponse-string'
       tags:
       - Courses
+  /degrees:
+    get:
+      description: '"Returns paginated academic programs matching the query''s string-typed
+        key-value pairs. An areas_of_interest query matches any area in the program''s
+        areas_of_interest array."'
+      operationId: degrees
+      parameters:
+      - description: The starting position of the current page of degrees (e.g. For
+          starting at the 17th degree, offset=16).
+        in: query
+        name: offset
+        type: number
+      - description: The name of the academic program
+        in: query
+        name: name
+        type: string
+      - description: The school offering the academic program
+        in: query
+        name: school
+        type: string
+      - description: The level of one degree option, such as BS or MS
+        in: query
+        name: degree_options.level
+        type: string
+      - description: The public URL of one degree option
+        in: query
+        name: degree_options.public_url
+        type: string
+      - description: The Classification of Instructional Programs code of one degree
+          option
+        in: query
+        name: degree_options.cip_code
+        type: string
+      - description: One area of interest for the academic program
+        in: query
+        name: areas_of_interest
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: A list of academic programs
+          schema:
+            $ref: '#/definitions/schema.APIResponse-array_schema_AcademicProgram'
+        "400":
+          description: A string describing the error
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+        "500":
+          description: A string describing the error
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+      tags:
+      - Degrees
   /discountPrograms:
     get:
       description: '"Returns list of discounts filtered using field-specific keyword
@@ -1928,79 +2109,6 @@ paths:
             $ref: '#/definitions/schema.APIResponse-string'
       tags:
       - Discounts
-  /email/queue:
-    post:
-      consumes:
-      - application/json
-      description: '"Queue an email to be sent via SMTP. Multi-recipient emails will
-        be queued as separate emails to avoid bypassing queueing system. This route
-        is restricted to only Nebula Labs internal Projects."'
-      operationId: QueueEmail
-      parameters:
-      - description: Email Request Body
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/schema.EmailRequest'
-      - description: The internal email queue key
-        in: header
-        name: x-email-queue-key
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: The list of queued task names
-          schema:
-            $ref: '#/definitions/schema.APIResponse-array_string'
-        "400":
-          description: A string describing the error
-          schema:
-            $ref: '#/definitions/schema.APIResponse-string'
-        "500":
-          description: A string describing the error
-          schema:
-            $ref: '#/definitions/schema.APIResponse-string'
-      tags:
-      - Internal
-  /email/send:
-    post:
-      consumes:
-      - application/json
-      description: '"Send an email via SMTP. This route is restricted to only Nebula
-        Labs internal Projects."'
-      operationId: sendEmail
-      parameters:
-      - description: Email Request Body
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/schema.EmailRequest'
-      - description: The internal email send key
-        in: header
-        name: x-email-send-key
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: Email Request Body
-          schema:
-            $ref: '#/definitions/schema.APIResponse-schema_EmailRequest'
-        "400":
-          description: A string describing the error
-          schema:
-            $ref: '#/definitions/schema.APIResponse-string'
-        "500":
-          description: A string describing the error
-          schema:
-            $ref: '#/definitions/schema.APIResponse-string'
-      tags:
-      - Internal
   /events/{date}:
     get:
       description: '"Returns all sections with meetings on the specified date"'
@@ -3027,6 +3135,10 @@ paths:
           description: A string describing the error
           schema:
             $ref: '#/definitions/schema.APIResponse-string'
+        "404":
+          description: A string describing the error
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
         "500":
           description: A string describing the error
           schema:
@@ -3324,6 +3436,24 @@ paths:
             $ref: '#/definitions/schema.APIResponse-string'
       tags:
       - Sections
+  /semesters:
+    get:
+      description: '"Returns a list of all available terms in CourseBook, sorted by
+        recency"'
+      operationId: semesters
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: A string list of all available terms, lowercased
+          schema:
+            $ref: '#/definitions/schema.APIResponse-array_string'
+        "500":
+          description: A string describing the error
+          schema:
+            $ref: '#/definitions/schema.APIResponse-string'
+      tags:
+      - Other
   /storage/{bucket}:
     delete:
       description: '"Delete a bucket. This route is restricted to only Nebula Labs

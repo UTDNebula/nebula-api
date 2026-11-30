@@ -21,7 +21,7 @@ func (r *queryResolver) Rooms(ctx context.Context) ([]*model.BuildingRooms, erro
 	if err != nil {
 		return buildingRooms, err
 	}
-	defer cursor.Close(timeoutCtx)
+	defer func() { _ = cursor.Close(timeoutCtx) }()
 
 	if err = cursor.All(ctx, &buildingRooms); err != nil {
 		return buildingRooms, err
