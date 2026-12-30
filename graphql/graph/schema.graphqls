@@ -221,6 +221,96 @@ type CometCalendar {
 	date: String! @goTag(key: "bson", value: "date")
 	buildings: [CometCalendarBuilding!]! @goTag(key: "bson", value: "buildings")
 }
+type Float64Row {
+	label: String!
+	value: Float64!
+}
+type Float64Table {
+	name: String!
+	rows: [Float64Row!]!
+	total: Float64!
+}
+type Float64Table2 {
+	name: String!
+	rows: [Float64Table]!
+	total: Float64!
+}
+type FundsValues {
+	estimated_income: Float64!
+	budgeted_expenses: Float64!
+}
+type FundsValuesRow {
+	label: String!
+	value: FundsValues!
+}
+type FundsValuesTable {
+	name: String!
+	rows: [FundsValuesRow!]!
+	total: FundsValues!
+}
+type FundsValuesTable2 {
+	name: String!
+	rows: [FundsValuesTable!]!
+	total: FundsValues!
+}
+type AuxiliaryExpensesValues {
+	estimated_income: Float64!
+	budgeted_expenses: Float64!
+	debt_service: Float64!
+	other: Float64!
+}
+type AuxiliaryExpensesValuesRow {
+	label: String!
+	value: AuxiliaryExpensesValues!
+}
+type AuxiliaryExpensesValuesTable {
+	name: String!
+	rows: [AuxiliaryExpensesValuesRow!]!
+	total: AuxiliaryExpensesValues! 
+}
+type AuxiliaryExpensesValuesTable2 {
+	name: String!
+	rows: [AuxiliaryExpensesValuesTable!]!
+	total: AuxiliaryExpensesValues!
+}
+type SalariesDoeAndInstructionalAdminValues {
+	total: Float64!
+	faculty_salaries: Float64!
+	departmental_operating_expenses: Float64!
+	instructional_administration: Float64!
+}
+type SalariesDoeAndInstructionalAdminValuesRow {
+	label: String!
+	value: SalariesDoeAndInstructionalAdminValues!
+}
+type SalariesDoeAndInstructionalAdminValuesTable {
+	name: String!
+	rows: [SalariesDoeAndInstructionalAdminValuesRow!]!
+	total: SalariesDoeAndInstructionalAdminValues!
+}
+type OperatingBudget {
+	operating_revenues: Float64Table!
+	operating_expenses: Float64Table!
+	budgeted_nonoperating_revenues: Float64Table!
+	salaries_doe_and_instructional_admin: SalariesDoeAndInstructionalAdminValuesTable!
+	service_departments_funds: FundsValuesTable2
+	designated_funds: FundsValuesTable2
+	budgeted_tuition_and_student_fees: Float64Table2!
+	auxiliary_expenses: AuxiliaryExpensesValuesTable2
+	restricted_funds: FundsValuesTable2
+}
+type AnnualFinancialReport {
+	operating_revenues: Float64Table!
+	operating_expenses: Float64Table!
+	nonoperating_revenues: Float64Table!
+	beginning_net_position: Float64!
+	ending_net_position: Float64!
+}
+type Budget {
+	_id: ID! @goTag(key: "bson", value: "_id")
+	operating_budget: OperatingBudget
+	annual_financial_report: AnnualFinancialReport
+}
 input CometCalendarFilter {
 	date: String
 	buildings: [CometCalendarBuildingInput]
