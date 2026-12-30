@@ -27,6 +27,7 @@ func main() {
 		EventCollection:         configs.GetCollection("events"),
 		AstraCollection:         configs.GetCollection("astra"),
 		MazevoCollection:        configs.GetCollection("mazevo"),
+		BudgetCollection:        configs.GetCollection("budgets"),
 	}
 
 	srv := handler.New(graph.NewExecutableSchema(graph.Config{Resolvers: &resolver}))

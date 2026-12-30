@@ -16,6 +16,14 @@ type AcademicSession struct {
 	EndDate   time.Time `json:"end_date"`
 }
 
+type AnnualFinancialReport struct {
+	OperatingRevenues    *Float64Table `json:"operating_revenues" bson:"operating_revenues"`
+	OperatingExpenses    *Float64Table `json:"operating_expenses" bson:"operating_expenses"`
+	NonoperatingRevenues *Float64Table `json:"nonoperating_revenues" bson:"nonoperating_revenues"`
+	BeginningNetPosition float64       `json:"beginning_net_position" bson:"beginning_net_position"`
+	EndingNetPosition    float64       `json:"ending_net_position" bson:"ending_net_position"`
+}
+
 type Assistant struct {
 	FirstName string `json:"first_name"`
 	LastName  string `json:"last_name"`
@@ -47,6 +55,36 @@ type AstraEvent struct {
 type AstraRoom struct {
 	Room   string        `json:"room" bson:"room"`
 	Events []*AstraEvent `json:"events" bson:"events"`
+}
+
+type AuxiliaryExpensesValues struct {
+	EstimatedIncome  float64 `json:"estimated_income" bson:"estimated_income"`
+	BudgetedExpenses float64 `json:"budgeted_expenses" bson:"budgeted_expenses"`
+	DebtService      float64 `json:"debt_service" bson:"debt_service"`
+	Other            float64 `json:"other" bson:"other"`
+}
+
+type AuxiliaryExpensesValuesRow struct {
+	Label string                   `json:"label" bson:"label"`
+	Value *AuxiliaryExpensesValues `json:"value" bson:"value"`
+}
+
+type AuxiliaryExpensesValuesTable struct {
+	Name  string                        `json:"name" bson:"name"`
+	Rows  []*AuxiliaryExpensesValuesRow `json:"rows" bson:"rows"`
+	Total *AuxiliaryExpensesValues      `json:"total" bson:"total"`
+}
+
+type AuxiliaryExpensesValuesTable2 struct {
+	Name  string                          `json:"name" bson:"name"`
+	Rows  []*AuxiliaryExpensesValuesTable `json:"rows" bson:"rows"`
+	Total *AuxiliaryExpensesValues        `json:"total" bson:"total"`
+}
+
+type Budget struct {
+	ID                    string                 `json:"_id" bson:"_id"`
+	OperatingBudget       *OperatingBudget       `json:"operating_budget,omitempty" bson:"operating_budget"`
+	AnnualFinancialReport *AnnualFinancialReport `json:"annual_financial_report,omitempty" bson:"annual_financial_report"`
 }
 
 type BuildingRooms struct {
@@ -162,6 +200,45 @@ type EventInput struct {
 	Department     []*string  `json:"department,omitempty"`
 }
 
+type Float64Row struct {
+	Label string  `json:"label" bson:"label"`
+	Value float64 `json:"value" bson:"value"`
+}
+
+type Float64Table struct {
+	Name  string        `json:"name" bson:"name"`
+	Rows  []*Float64Row `json:"rows" bson:"rows"`
+	Total float64       `json:"total" bson:"total"`
+}
+
+type Float64Table2 struct {
+	Name  string          `json:"name" bson:"name"`
+	Rows  []*Float64Table `json:"rows" bson:"rows"`
+	Total float64         `json:"total" bson:"total"`
+}
+
+type FundsValues struct {
+	EstimatedIncome  float64 `json:"estimated_income" bson:"estimated_income"`
+	BudgetedExpenses float64 `json:"budgeted_expenses" bson:"budgeted_expenses"`
+}
+
+type FundsValuesRow struct {
+	Label string       `json:"label" bson:"label"`
+	Value *FundsValues `json:"value" bson:"value"`
+}
+
+type FundsValuesTable struct {
+	Name  string            `json:"name" bson:"name"`
+	Rows  []*FundsValuesRow `json:"rows" bson:"rows"`
+	Total *FundsValues      `json:"total" bson:"total"`
+}
+
+type FundsValuesTable2 struct {
+	Name  string              `json:"name" bson:"name"`
+	Rows  []*FundsValuesTable `json:"rows" bson:"rows"`
+	Total *FundsValues        `json:"total" bson:"total"`
+}
+
 type Location struct {
 	Building string `json:"building"`
 	Room     string `json:"room"`
@@ -218,6 +295,18 @@ type Office struct {
 	Room     string `json:"room"`
 }
 
+type OperatingBudget struct {
+	OperatingRevenues                *Float64Table                                `json:"operating_revenues" bson:"operating_revenues"`
+	OperatingExpenses                *Float64Table                                `json:"operating_expenses" bson:"operating_expenses"`
+	BudgetedNonoperatingRevenues     *Float64Table                                `json:"budgeted_nonoperating_revenues" bson:"budgeted_nonoperating_revenues"`
+	SalariesDoeAndInstructionalAdmin *SalariesDoeAndInstructionalAdminValuesTable `json:"salaries_doe_and_instructional_admin" bson:"salaries_doe_and_instructional_admin"`
+	ServiceDepartmentsFunds          *FundsValuesTable2                           `json:"service_departments_funds,omitempty" bson:"service_departments_funds"`
+	DesignatedFunds                  *FundsValuesTable2                           `json:"designated_funds,omitempty" bson:"designated_funds"`
+	BudgetedTuitionAndStudentFees    *Float64Table2                               `json:"budgeted_tuition_and_student_fees" bson:"budgeted_tuition_and_student_fees"`
+	AuxiliaryExpenses                *AuxiliaryExpensesValuesTable2               `json:"auxiliary_expenses,omitempty" bson:"auxiliary_expenses"`
+	RestrictedFunds                  *FundsValuesTable2                           `json:"restricted_funds,omitempty" bson:"restricted_funds"`
+}
+
 type Professor struct {
 	ID          string     `json:"_id"`
 	FirstName   string     `json:"first_name"`
@@ -254,6 +343,24 @@ type RoomEvents struct {
 }
 
 func (RoomEvents) IsEventResult() {}
+
+type SalariesDoeAndInstructionalAdminValues struct {
+	Total                         float64 `json:"total" bson:"total"`
+	FacultySalaries               float64 `json:"faculty_salaries" bson:"faculty_salaries"`
+	DepartmentalOperatingExpenses float64 `json:"departmental_operating_expenses" bson:"departmental_operating_expenses"`
+	InstructionalAdministration   float64 `json:"instructional_administration" bson:"instructional_administration"`
+}
+
+type SalariesDoeAndInstructionalAdminValuesRow struct {
+	Label string                                  `json:"label" bson:"label"`
+	Value *SalariesDoeAndInstructionalAdminValues `json:"value" bson:"value"`
+}
+
+type SalariesDoeAndInstructionalAdminValuesTable struct {
+	Name  string                                       `json:"name" bson:"name"`
+	Rows  []*SalariesDoeAndInstructionalAdminValuesRow `json:"rows" bson:"rows"`
+	Total *SalariesDoeAndInstructionalAdminValues      `json:"total" bson:"total"`
+}
 
 type Section struct {
 	ID                  string                 `json:"_id"`

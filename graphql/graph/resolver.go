@@ -15,4 +15,5 @@ type Resolver struct {
 	EventCollection         *mongo.Collection
 	AstraCollection         *mongo.Collection
 	MazevoCollection        *mongo.Collection
+	BudgetCollection        *mongo.Collection
 }

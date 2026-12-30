@@ -222,36 +222,36 @@ type CometCalendar {
 	buildings: [CometCalendarBuilding!]! @goTag(key: "bson", value: "buildings")
 }
 type Float64Row {
-	label: String!
-	value: Float64!
+	label: String! @goTag(key: "bson", value: "label")
+	value: Float64! @goTag(key: "bson", value: "value")
 }
 type Float64Table {
-	name: String!
-	rows: [Float64Row!]!
-	total: Float64!
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [Float64Row!]! @goTag(key: "bson", value: "rows")
+	total: Float64! @goTag(key: "bson", value: "total")
 }
 type Float64Table2 {
-	name: String!
-	rows: [Float64Table!]!
-	total: Float64!
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [Float64Table!]! @goTag(key: "bson", value: "rows")
+	total: Float64! @goTag(key: "bson", value: "total")
 }
 type FundsValues {
 	estimated_income: Float64! @goTag(key: "bson", value: "estimated_income")
 	budgeted_expenses: Float64! @goTag(key: "bson", value: "budgeted_expenses")
 }
 type FundsValuesRow {
-	label: String!
-	value: FundsValues!
+	label: String! @goTag(key: "bson", value: "label")
+	value: FundsValues! @goTag(key: "bson", value: "value")
 }
 type FundsValuesTable {
-	name: String!
-	rows: [FundsValuesRow!]!
-	total: FundsValues!
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [FundsValuesRow!]! @goTag(key: "bson", value: "rows")
+	total: FundsValues! @goTag(key: "bson", value: "total")
 }
 type FundsValuesTable2 {
-	name: String!
-	rows: [FundsValuesTable!]!
-	total: FundsValues!
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [FundsValuesTable!]! @goTag(key: "bson", value: "rows")
+	total: FundsValues! @goTag(key: "bson", value: "total")
 }
 type AuxiliaryExpensesValues {
 	estimated_income: Float64! @goTag(key: "bson", value: "estimated_income")
@@ -260,18 +260,18 @@ type AuxiliaryExpensesValues {
 	other: Float64! @goTag(key: "bson", value: "other")
 }
 type AuxiliaryExpensesValuesRow {
-	label: String!
-	value: AuxiliaryExpensesValues!
+	label: String! @goTag(key: "bson", value: "label")
+	value: AuxiliaryExpensesValues! @goTag(key: "bson", value: "value")
 }
 type AuxiliaryExpensesValuesTable {
-	name: String!
-	rows: [AuxiliaryExpensesValuesRow!]!
-	total: AuxiliaryExpensesValues! 
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [AuxiliaryExpensesValuesRow!]! @goTag(key: "bson", value: "rows")
+	total: AuxiliaryExpensesValues!  @goTag(key: "bson", value: "total")
 }
 type AuxiliaryExpensesValuesTable2 {
-	name: String!
-	rows: [AuxiliaryExpensesValuesTable!]!
-	total: AuxiliaryExpensesValues!
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [AuxiliaryExpensesValuesTable!]! @goTag(key: "bson", value: "rows")
+	total: AuxiliaryExpensesValues! @goTag(key: "bson", value: "total")
 }
 type SalariesDoeAndInstructionalAdminValues {
 	total: Float64! @goTag(key: "bson", value: "total")
@@ -280,13 +280,13 @@ type SalariesDoeAndInstructionalAdminValues {
 	instructional_administration: Float64! @goTag(key: "bson", value: "instructional_administration")
 }
 type SalariesDoeAndInstructionalAdminValuesRow {
-	label: String!
-	value: SalariesDoeAndInstructionalAdminValues!
+	label: String! @goTag(key: "bson", value: "label")
+	value: SalariesDoeAndInstructionalAdminValues! @goTag(key: "bson", value: "value")
 }
 type SalariesDoeAndInstructionalAdminValuesTable {
-	name: String!
-	rows: [SalariesDoeAndInstructionalAdminValuesRow!]!
-	total: SalariesDoeAndInstructionalAdminValues!
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [SalariesDoeAndInstructionalAdminValuesRow!]! @goTag(key: "bson", value: "rows")
+	total: SalariesDoeAndInstructionalAdminValues! @goTag(key: "bson", value: "total")
 }
 type OperatingBudget {
 	operating_revenues: Float64Table! @goTag(key: "bson", value: "operating_revenues")
@@ -348,4 +348,5 @@ type Query {
 	astraEventsByBuilding(date: String!, building: String!): AstraBuilding
 	astraEventsByRoom(date: String!, building: String!, room: String!): AstraRoom
 	mazevoEvents(date: String!): MazevoDayEvents
+	budget(year: ID!): Budget
 }
