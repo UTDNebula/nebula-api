@@ -232,12 +232,12 @@ type Float64Table {
 }
 type Float64Table2 {
 	name: String!
-	rows: [Float64Table]!
+	rows: [Float64Table!]!
 	total: Float64!
 }
 type FundsValues {
-	estimated_income: Float64!
-	budgeted_expenses: Float64!
+	estimated_income: Float64! @goTag(key: "bson", value: "estimated_income")
+	budgeted_expenses: Float64! @goTag(key: "bson", value: "budgeted_expenses")
 }
 type FundsValuesRow {
 	label: String!
@@ -254,10 +254,10 @@ type FundsValuesTable2 {
 	total: FundsValues!
 }
 type AuxiliaryExpensesValues {
-	estimated_income: Float64!
-	budgeted_expenses: Float64!
-	debt_service: Float64!
-	other: Float64!
+	estimated_income: Float64! @goTag(key: "bson", value: "estimated_income")
+	budgeted_expenses: Float64! @goTag(key: "bson", value: "budgeted_expenses")
+	debt_service: Float64! @goTag(key: "bson", value: "debt_service")
+	other: Float64! @goTag(key: "bson", value: "other")
 }
 type AuxiliaryExpensesValuesRow {
 	label: String!
@@ -274,10 +274,10 @@ type AuxiliaryExpensesValuesTable2 {
 	total: AuxiliaryExpensesValues!
 }
 type SalariesDoeAndInstructionalAdminValues {
-	total: Float64!
-	faculty_salaries: Float64!
-	departmental_operating_expenses: Float64!
-	instructional_administration: Float64!
+	total: Float64! @goTag(key: "bson", value: "total")
+	faculty_salaries: Float64! @goTag(key: "bson", value: "faculty_salaries")
+	departmental_operating_expenses: Float64! @goTag(key: "bson", value: "departmental_operating_expenses")
+	instructional_administration: Float64! @goTag(key: "bson", value: "instructional_administration")
 }
 type SalariesDoeAndInstructionalAdminValuesRow {
 	label: String!
@@ -289,27 +289,27 @@ type SalariesDoeAndInstructionalAdminValuesTable {
 	total: SalariesDoeAndInstructionalAdminValues!
 }
 type OperatingBudget {
-	operating_revenues: Float64Table!
-	operating_expenses: Float64Table!
-	budgeted_nonoperating_revenues: Float64Table!
-	salaries_doe_and_instructional_admin: SalariesDoeAndInstructionalAdminValuesTable!
-	service_departments_funds: FundsValuesTable2
-	designated_funds: FundsValuesTable2
-	budgeted_tuition_and_student_fees: Float64Table2!
-	auxiliary_expenses: AuxiliaryExpensesValuesTable2
-	restricted_funds: FundsValuesTable2
+	operating_revenues: Float64Table! @goTag(key: "bson", value: "operating_revenues")
+	operating_expenses: Float64Table! @goTag(key: "bson", value: "operating_expenses")
+	budgeted_nonoperating_revenues: Float64Table! @goTag(key: "bson", value: "budgeted_nonoperating_revenues")
+	salaries_doe_and_instructional_admin: SalariesDoeAndInstructionalAdminValuesTable! @goTag(key: "bson", value: "salaries_doe_and_instructional_admin")
+	service_departments_funds: FundsValuesTable2 @goTag(key: "bson", value: "service_departments_funds")
+	designated_funds: FundsValuesTable2 @goTag(key: "bson", value: "designated_funds")
+	budgeted_tuition_and_student_fees: Float64Table2! @goTag(key: "bson", value: "budgeted_tuition_and_student_fees")
+	auxiliary_expenses: AuxiliaryExpensesValuesTable2 @goTag(key: "bson", value: "auxiliary_expenses")
+	restricted_funds: FundsValuesTable2 @goTag(key: "bson", value: "restricted_funds")
 }
 type AnnualFinancialReport {
-	operating_revenues: Float64Table!
-	operating_expenses: Float64Table!
-	nonoperating_revenues: Float64Table!
-	beginning_net_position: Float64!
-	ending_net_position: Float64!
+	operating_revenues: Float64Table! @goTag(key: "bson", value: "operating_revenues")
+	operating_expenses: Float64Table! @goTag(key: "bson", value: "operating_expenses")
+	nonoperating_revenues: Float64Table! @goTag(key: "bson", value: "nonoperating_revenues")
+	beginning_net_position: Float64! @goTag(key: "bson", value: "beginning_net_position")
+	ending_net_position: Float64! @goTag(key: "bson", value: "ending_net_position")
 }
 type Budget {
 	_id: ID! @goTag(key: "bson", value: "_id")
-	operating_budget: OperatingBudget
-	annual_financial_report: AnnualFinancialReport
+	operating_budget: OperatingBudget @goTag(key: "bson", value: "operating_budget")
+	annual_financial_report: AnnualFinancialReport @goTag(key: "bson", value: "annual_financial_report")
 }
 input CometCalendarFilter {
 	date: String
