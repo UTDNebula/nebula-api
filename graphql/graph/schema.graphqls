@@ -221,6 +221,96 @@ type CometCalendar {
 	date: String! @goTag(key: "bson", value: "date")
 	buildings: [CometCalendarBuilding!]! @goTag(key: "bson", value: "buildings")
 }
+type Float64Row {
+	label: String! @goTag(key: "bson", value: "label")
+	value: Float64! @goTag(key: "bson", value: "value")
+}
+type Float64Table {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [Float64Row!]! @goTag(key: "bson", value: "rows")
+	total: Float64! @goTag(key: "bson", value: "total")
+}
+type Float64Table2 {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [Float64Table!]! @goTag(key: "bson", value: "rows")
+	total: Float64! @goTag(key: "bson", value: "total")
+}
+type FundsValues {
+	estimated_income: Float64! @goTag(key: "bson", value: "estimated_income")
+	budgeted_expenses: Float64! @goTag(key: "bson", value: "budgeted_expenses")
+}
+type FundsValuesRow {
+	label: String! @goTag(key: "bson", value: "label")
+	value: FundsValues! @goTag(key: "bson", value: "value")
+}
+type FundsValuesTable {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [FundsValuesRow!]! @goTag(key: "bson", value: "rows")
+	total: FundsValues! @goTag(key: "bson", value: "total")
+}
+type FundsValuesTable2 {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [FundsValuesTable!]! @goTag(key: "bson", value: "rows")
+	total: FundsValues! @goTag(key: "bson", value: "total")
+}
+type AuxiliaryExpensesValues {
+	estimated_income: Float64! @goTag(key: "bson", value: "estimated_income")
+	budgeted_expenses: Float64! @goTag(key: "bson", value: "budgeted_expenses")
+	debt_service: Float64! @goTag(key: "bson", value: "debt_service")
+	other: Float64! @goTag(key: "bson", value: "other")
+}
+type AuxiliaryExpensesValuesRow {
+	label: String! @goTag(key: "bson", value: "label")
+	value: AuxiliaryExpensesValues! @goTag(key: "bson", value: "value")
+}
+type AuxiliaryExpensesValuesTable {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [AuxiliaryExpensesValuesRow!]! @goTag(key: "bson", value: "rows")
+	total: AuxiliaryExpensesValues!  @goTag(key: "bson", value: "total")
+}
+type AuxiliaryExpensesValuesTable2 {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [AuxiliaryExpensesValuesTable!]! @goTag(key: "bson", value: "rows")
+	total: AuxiliaryExpensesValues! @goTag(key: "bson", value: "total")
+}
+type SalariesDoeAndInstructionalAdminValues {
+	total: Float64! @goTag(key: "bson", value: "total")
+	faculty_salaries: Float64! @goTag(key: "bson", value: "faculty_salaries")
+	departmental_operating_expenses: Float64! @goTag(key: "bson", value: "departmental_operating_expenses")
+	instructional_administration: Float64! @goTag(key: "bson", value: "instructional_administration")
+}
+type SalariesDoeAndInstructionalAdminValuesRow {
+	label: String! @goTag(key: "bson", value: "label")
+	value: SalariesDoeAndInstructionalAdminValues! @goTag(key: "bson", value: "value")
+}
+type SalariesDoeAndInstructionalAdminValuesTable {
+	name: String! @goTag(key: "bson", value: "name")
+	rows: [SalariesDoeAndInstructionalAdminValuesRow!]! @goTag(key: "bson", value: "rows")
+	total: SalariesDoeAndInstructionalAdminValues! @goTag(key: "bson", value: "total")
+}
+type OperatingBudget {
+	operating_revenues: Float64Table! @goTag(key: "bson", value: "operating_revenues")
+	operating_expenses: Float64Table! @goTag(key: "bson", value: "operating_expenses")
+	budgeted_nonoperating_revenues: Float64Table! @goTag(key: "bson", value: "budgeted_nonoperating_revenues")
+	salaries_doe_and_instructional_admin: SalariesDoeAndInstructionalAdminValuesTable! @goTag(key: "bson", value: "salaries_doe_and_instructional_admin")
+	service_departments_funds: FundsValuesTable2 @goTag(key: "bson", value: "service_departments_funds")
+	designated_funds: FundsValuesTable2 @goTag(key: "bson", value: "designated_funds")
+	budgeted_tuition_and_student_fees: Float64Table2! @goTag(key: "bson", value: "budgeted_tuition_and_student_fees")
+	auxiliary_expenses: AuxiliaryExpensesValuesTable2 @goTag(key: "bson", value: "auxiliary_expenses")
+	restricted_funds: FundsValuesTable2 @goTag(key: "bson", value: "restricted_funds")
+}
+type AnnualFinancialReport {
+	operating_revenues: Float64Table! @goTag(key: "bson", value: "operating_revenues")
+	operating_expenses: Float64Table! @goTag(key: "bson", value: "operating_expenses")
+	nonoperating_revenues: Float64Table! @goTag(key: "bson", value: "nonoperating_revenues")
+	beginning_net_position: Float64! @goTag(key: "bson", value: "beginning_net_position")
+	ending_net_position: Float64! @goTag(key: "bson", value: "ending_net_position")
+}
+type Budget {
+	_id: ID! @goTag(key: "bson", value: "_id")
+	operating_budget: OperatingBudget @goTag(key: "bson", value: "operating_budget")
+	annual_financial_report: AnnualFinancialReport @goTag(key: "bson", value: "annual_financial_report")
+}
 input CometCalendarFilter {
 	date: String
 	buildings: [CometCalendarBuildingInput]
@@ -258,4 +348,5 @@ type Query {
 	astraEventsByBuilding(date: String!, building: String!): AstraBuilding
 	astraEventsByRoom(date: String!, building: String!, room: String!): AstraRoom
 	mazevoEvents(date: String!): MazevoDayEvents
+	budget(year: ID!): Budget
 }
